@@ -1,25 +1,26 @@
 export class Animal {
-    private _nome: string;
-    private _idade: number;
-    private _especie: string;
-    private _cor: string;
-    private _ehCastrado: boolean;
+    private _nome!: string;
+    private _idade!: number;
+    private _especie!: string;
+    private _cor!: string;
+    private _ehCastrado!: boolean;
 
 
-    constructor(
-        nome?: string,
-        idade?: number,
-        especie?: string,
-        cor?: string,
-        ehCastrado?: boolean
-    ) {
-        this._nome = nome ?? "";
-        this._idade = idade ?? 0;
-        this._especie = especie ?? "";
-        this._cor = cor ?? "";
-        this._ehCastrado = ehCastrado ?? false;
-    }
+    // constructor(
+    //     nome?: string,
+    //     idade?: number,
+    //     especie?: string,
+    //     cor?: string,
+    //     ehCastrado?: boolean
+    // ) {
+    //     this._nome = nome ?? "";
+    //     this._idade = idade ?? 0;
+    //     this._especie = especie ?? "";
+    //     this._cor = cor ?? "";
+    //     this._ehCastrado = ehCastrado ?? false;
+    // }
 
+    constructor(){};
 
     public get nome(): string {
         return this._nome;
