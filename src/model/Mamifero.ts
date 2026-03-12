@@ -21,6 +21,11 @@ export class Mamifero extends Animal {
         this._dente = valor;
     }
 
+    public alimentar(): void {
+        this.alimentado = true;
+        console.log(`O animal ${this.nome} [mamifero] foi alimentado com frutinhas`)
+    }
+
     public visualizar(): void {
         super.visualizar();
         console.log(`Dentre: ${this._dente}`)

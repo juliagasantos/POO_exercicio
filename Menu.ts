@@ -2,12 +2,15 @@
 import { Animal } from "./src/model/Animal";
 import { Mamifero } from "./src/model/Mamifero";
 import { Ave } from "./src/model/Ave";
+import { AnimalController } from "./src/controller/Animal";
 
 export function main() {
 
     const cadastroAnimal = new Array<Animal>();
 
-    let continuar = true;
+    let animalController = new AnimalController();
+
+    let continuar: boolean = true;
     let opcao: number;
 
     do {
@@ -39,23 +42,20 @@ export function main() {
 
                 if (animal instanceof Mamifero) {
                     animal.dente = readlinesync.question("Digite o dente do animal: ");
+                    animal.alimentar();
                 }
 
                 if (animal instanceof Ave) {
                     animal.voo = readlinesync.keyInYNStrict("O animal voa? ");
+                    animal.alimentar();
                 }
 
-                cadastroAnimal.push(animal);
+                animalController.cadastrarAnimal(animal);
 
                 break;
 
             case 2:
-
-                console.log("\nLista de animais:");
-
-                for (let animal of cadastroAnimal) {
-                    animal.visualizar();
-                }
+                animalController.listarAnimais();
 
                 break;
 

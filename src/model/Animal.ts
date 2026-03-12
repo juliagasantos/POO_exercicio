@@ -1,9 +1,10 @@
-export class Animal {
+export abstract class Animal {
     private _nome!: string;
     private _idade!: number;
     private _especie!: string;
     private _cor!: string;
     private _ehCastrado!: boolean;
+    private _alimentado!: boolean;
 
 
     // constructor(
@@ -12,12 +13,15 @@ export class Animal {
     //     especie?: string,
     //     cor?: string,
     //     ehCastrado?: boolean
+    //     alimentado?: boolean
     // ) {
     //     this._nome = nome ?? "";
     //     this._idade = idade ?? 0;
     //     this._especie = especie ?? "";
     //     this._cor = cor ?? "";
     //     this._ehCastrado = ehCastrado ?? false;
+    //     this._alimentado = alimentado ?? false;
+
     // }
 
     constructor(){};
@@ -57,9 +61,18 @@ export class Animal {
         this._ehCastrado = valor
     }
 
+    public get alimentado(): boolean {
+        return this._alimentado;
+    }
+    public set alimentado(valor: boolean) {
+        this._alimentado = valor
+    }
+
+    public abstract alimentar():void;
+
 
     public visualizar(): void {
         console.log("**** INFORMAÇÕES DO ANIMAL CADASTRADO ****")
-        console.log(`NOME: ${this._nome}\nIDADE: ${this._idade}\nESPÉCIE: ${this._especie}\nCOR: ${this._cor}\nÉ CASTRADO: ${this._ehCastrado}\n`);
+        console.log(`NOME: ${this._nome}\nIDADE: ${this._idade}\nESPÉCIE: ${this._especie}\nCOR: ${this._cor}\nÉ CASTRADO: ${this._ehCastrado}\nALIMENTADO: ${this._alimentado}`);
     };
 }

@@ -13,6 +13,12 @@ export class Ave extends Animal { //aqui estamos fazendo a herança, Ave vai her
     public set voo(valor: boolean) {
         this._voo = valor;
     }
+    
+
+    public alimentar(): void {
+        this.alimentado = true;
+        console.log(`O animal ${this.nome} [ave] foi alimentado com frutas`)
+    }
 
     public visualizar(): void {
         super.visualizar();
