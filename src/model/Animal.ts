@@ -4,6 +4,7 @@ export abstract class Animal {
     private _especie!: string;
     private _cor!: string;
     private _ehCastrado!: boolean;
+    private _id!: number;
     private _alimentado!: boolean;
 
 
@@ -60,6 +61,12 @@ export abstract class Animal {
     public set ehCastrado(valor: boolean) {
         this._ehCastrado = valor
     }
+    public get id(): number {
+        return this._id;
+    }
+    public set id(valor: number) {
+        this._id = valor
+    }
 
     public get alimentado(): boolean {
         return this._alimentado;
@@ -73,6 +80,6 @@ export abstract class Animal {
 
     public visualizar(): void {
         console.log("**** INFORMAÇÕES DO ANIMAL CADASTRADO ****")
-        console.log(`NOME: ${this._nome}\nIDADE: ${this._idade}\nESPÉCIE: ${this._especie}\nCOR: ${this._cor}\nÉ CASTRADO: ${this._ehCastrado}\nALIMENTADO: ${this._alimentado}`);
+        console.log(`\nID: ${this._id}\nNOME: ${this._nome}\nIDADE: ${this._idade}\nESPÉCIE: ${this._especie}\nCOR: ${this._cor}\nÉ CASTRADO: ${this._ehCastrado}\nALIMENTADO: ${this._alimentado}`);
     };
 }
